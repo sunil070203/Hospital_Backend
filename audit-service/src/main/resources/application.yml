@@ -1,0 +1,16 @@
+server:
+  port: 9007
+spring:
+  application:
+    name: audit-service
+  data:
+    mongodb:
+      uri: mongodb://localhost:27017/hms_audit
+  kafka:
+    bootstrap-servers: localhost:9092
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka
+management:
+  endpoints.web.exposure.include: "*"

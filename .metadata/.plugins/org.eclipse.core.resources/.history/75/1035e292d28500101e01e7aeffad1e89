@@ -1,0 +1,50 @@
+#server:
+#  port: 9001
+#spring:
+#  application:
+#    name: patient-service
+#  datasource:
+#    url: jdbc:mariadb://localhost:3306/hms_patient
+#    username: root
+#    password: ROOT
+#  jpa:
+#    hibernate.ddl-auto: update
+#    show-sql: true
+#eureka:
+#  client:
+#    service-url:
+#      defaultZone: http://localhost:8761/eureka
+#management:
+#  endpoints.web.exposure.include: "*"
+
+
+server:
+  port: 9001
+
+spring:
+  application:
+    name: patient-service
+  datasource:
+    url: jdbc:mariadb://localhost:3306/hms_patient
+    username: root
+    password: ROOT
+    driver-class-name: org.mariadb.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MariaDBDialect
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+
